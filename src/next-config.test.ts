@@ -3,7 +3,8 @@ import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
 import nextConfig from "../next.config";
 
 async function cacheControlFor(pathname: string) {
-  const rules = (await nextConfig.headers?.()) ?? [];
+  const config = await nextConfig;
+  const rules = (await config.headers?.()) ?? [];
   const values = rules
     .filter((rule) => getPathMatch(rule.source, { strict: true })(pathname))
     .flatMap((rule) => rule.headers)
