@@ -92,7 +92,7 @@ function LoginPageInner() {
             {inviteToken ? (
               <UsersRound className="h-6 w-6 text-primary" />
             ) : (
-              <img src="/logo-full.svg" alt="Meeet Creations" className="h-auto w-full max-w-[260px] rounded-2xl object-contain sm:max-w-[320px]" />
+              <img src="/logo-transparent.svg" alt="Meeet Creations" className="h-auto w-full max-w-[260px] rounded-2xl object-contain sm:max-w-[320px]" />
             )}
           </div>
           <CardTitle className="text-xl text-foreground">
