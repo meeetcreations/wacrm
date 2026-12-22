@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ShieldCheck, Ban, CheckCircle2, Eye } from "lucide-react";
 
@@ -74,6 +75,9 @@ export default function SuperAdminPage() {
       <h1 className="flex items-center gap-2 text-xl font-semibold">
         <ShieldCheck className="h-5 w-5 text-primary" /> Super Admin
       </h1>
+      <Link href="/admin/blog" className="mt-2 inline-block text-sm font-medium text-primary hover:underline">
+        Write and manage blog posts
+      </Link>
       <p className="mt-1 text-sm text-muted-foreground">
         {accounts.length} account(s) · {accounts.reduce((s, a) => s + a.contacts, 0)} contacts ·{" "}
         {accounts.reduce((s, a) => s + a.conversations, 0)} conversations
