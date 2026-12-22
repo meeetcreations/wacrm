@@ -38,7 +38,7 @@ const metadata: Metadata = {
     follow: false,
   },
   icons: {
-    icon: [{ url: "/logo-mark.svg" }],
+    icon: [{ url: "/favicon.svg?v=2" }],
   },
   formatDetection: {
     email: false,
