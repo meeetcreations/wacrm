@@ -1,4 +1,10 @@
 {
+  "OAuthButtons": {
+    "or": "또는",
+    "google": "Google로 계속하기",
+    "github": "GitHub로 계속하기",
+    "redirecting": "이동 중…"
+  },
   "LoginPage": {
     "titleAccept": "로그인하여 수락하기",
     "titleWelcome": "다시 오신 것을 환영합니다",

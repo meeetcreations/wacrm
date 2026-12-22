@@ -1,4 +1,10 @@
 {
+  "OAuthButtons": {
+    "or": "ou",
+    "google": "Continuar com o Google",
+    "github": "Continuar com o GitHub",
+    "redirecting": "Redirecionando…"
+  },
   "LoginPage": {
     "titleAccept": "Entre para aceitar",
     "titleWelcome": "Bem-vindo de volta",

@@ -15,6 +15,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { OAuthButtons } from "@/components/auth/oauth-buttons";
 import { MessageSquare, CheckCircle, UsersRound } from "lucide-react";
 
 // `useSearchParams` opts the component out of static prerendering
@@ -233,6 +234,10 @@ function SignupPageInner() {
               {loading ? t("creating") : t("submit")}
             </Button>
           </form>
+
+          <div className="mt-6">
+            <OAuthButtons inviteToken={inviteToken} onError={setError} />
+          </div>
 
           <p className="mt-6 text-center text-sm text-muted-foreground">
             {t("haveAccount")}{" "}
