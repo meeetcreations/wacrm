@@ -29,6 +29,19 @@ Live site: crm.meeetcreations.com, deployed from the `main` branch.
 ## One task at a time
 Do not let two tools change the same files in parallel. Merge or drop the first branch before starting the next.
 
+## Design system (landing page and dashboard share one look)
+Every new screen or design change must follow this, whichever tool makes it.
+- Colours: black `#0C0B09`, ivory `#FAF8F3`, gold `#C9A24B`, gold metal gradient `#C9A24B → #E3C77E → #C9A24B`. No other accent colours. Green, amber and red are only for status.
+- Use the theme variables (`bg-background`, `bg-card`, `text-primary`, `border-border`). Do not hard-code colours in components. Variables are in `src/app/globals.css`.
+- Font: Mona Sans. Headings: `font-display font-black uppercase`.
+- Black panels: add `brand-ink` (black colours inside it) and, for the large hero panel, `ink-grid`.
+- Cards: use the `Card` component or the `glass-card` class.
+- Light (ivory) is the default mode. Every screen must also work in dark mode.
+- Sign-in screens (`src/app/(auth)/`) are always dark with an amber `#FFB400` button (`auth-night` class). This is the one exception to the gold above.
+- Logo: `public/logo.png` on black only. Do not redraw, recolour or replace it.
+- Header height stays 3.5rem (`h-14`); the inbox layout depends on it.
+- Do not add a second UI library, icon set or theme file. Icons are `lucide-react`.
+
 ## Where things live
 - Landing page (`/`): static files in `public/landing/`, served by the rewrite in `next.config.ts`.
 - Blog: public pages in `src/app/blog/`, editor in `src/app/(dashboard)/admin/blog/`, table `blog_posts`. Posts are written in the admin editor, not in code.

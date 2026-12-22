@@ -20,5 +20,6 @@ export const metadata: Metadata = {
 };
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
-  return children;
+  // Sign-in screens share one dark look (see .auth-night in globals.css).
+  return <div className="auth-night min-h-screen">{children}</div>;
 }

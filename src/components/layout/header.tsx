@@ -57,7 +57,8 @@ export function Header({ onOpenSidebar }: HeaderProps) {
     "U";
 
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-background px-4 lg:px-6">
+    <div className="h-14 shrink-0 px-2 pt-2 sm:px-3">
+    <header className="brand-ink flex h-12 items-center justify-between gap-3 rounded-2xl bg-card px-2 ring-1 ring-primary/20 lg:px-4">
       <div className="flex min-w-0 items-center gap-2">
         {/* Hamburger — mobile only. 44×44 hit target per Apple HIG. */}
         <button
@@ -68,7 +69,7 @@ export function Header({ onOpenSidebar }: HeaderProps) {
         >
           <Menu className="h-5 w-5" />
         </button>
-        <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">
+        <h1 className="font-display truncate text-base font-black uppercase text-foreground sm:text-lg">
           {t(titleKey as string)}
         </h1>
       </div>
@@ -144,5 +145,6 @@ export function Header({ onOpenSidebar }: HeaderProps) {
         </DropdownMenu>
       </div>
     </header>
+    </div>
   );
 }
