@@ -1,9 +1,9 @@
 export const metadata = {
   title: "Pricing — Meeet Creations CRM",
-  description: "WhatsApp CRM jo lead ko 5 minute mein reply kare. Setup ₹4,999 + ₹999/month, 7-day free trial.",
+  description: "WhatsApp CRM jo lead ko 5 minute mein reply kare. Setup ₹4,999 + ₹999/month, Founding offer — first 17 clients.",
 };
 
-const WA = "https://wa.me/918000006591?text=" + encodeURIComponent("Hi! Mujhe Meeet Creations CRM ka 7-day free trial chahiye.");
+const WA = "https://wa.me/918000006591?text=" + encodeURIComponent("Hi! Mujhe Meeet Creations CRM ka Founding offer — first 17 clients chahiye.");
 
 const glass: React.CSSProperties = {
   background: "rgba(255,255,255,0.06)",
