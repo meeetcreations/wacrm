@@ -47,7 +47,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configurações",
-    "menuSignOut": "Sair"
+    "menuSignOut": "Sair",
+    "superAdmin": "Super Admin"
   },
   "Header": {
     "dashboard": "Painel",

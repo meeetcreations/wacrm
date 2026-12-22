@@ -47,7 +47,8 @@
     "defaultAvatar": "아바타",
     "menuProfile": "프로필",
     "menuSettings": "설정",
-    "menuSignOut": "로그아웃"
+    "menuSignOut": "로그아웃",
+    "superAdmin": "Super Admin"
   },
   "Header": {
     "dashboard": "대시보드",
