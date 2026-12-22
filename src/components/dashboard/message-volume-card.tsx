@@ -118,11 +118,11 @@ export function MessageVolumeCard({ data }: { data: DashboardOverview | null }) 
             </dl>
             {view === 'time' ? (
               <BarChart
-                className="min-h-[240px] flex-1"
+                className="brand-chart min-h-[240px] flex-1"
                 data={timeData}
                 index="label"
                 categories={[incomingLabel, outgoingLabel]}
-                colors={['teal', 'violet']}
+                colors={['amber', 'gray']}
                 type="stacked"
                 yAxisWidth={36}
                 legendPosition="right"
@@ -130,11 +130,11 @@ export function MessageVolumeCard({ data }: { data: DashboardOverview | null }) 
               />
             ) : (
               <BarChart
-                className="min-h-[240px] flex-1"
+                className="brand-chart min-h-[240px] flex-1"
                 data={hoursData}
                 index="label"
                 categories={[averageLabel]}
-                colors={['teal']}
+                colors={['amber']}
                 yAxisWidth={36}
                 showLegend={false}
                 valueFormatter={(v) => format.number(v, { maximumFractionDigits: 1 })}

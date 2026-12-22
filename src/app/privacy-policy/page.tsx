@@ -5,7 +5,7 @@ export const metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main style={{ maxWidth: 760, margin: "0 auto", padding: "48px 24px", fontFamily: "system-ui, sans-serif", lineHeight: 1.7, color: "#1a1a1a" }}>
+    <main style={{ maxWidth: 760, margin: "0 auto", padding: "48px 24px", fontFamily: "system-ui, sans-serif", lineHeight: 1.7, color: "var(--foreground)" }}>
       <h1>Privacy Policy — Meeet Creations CRM</h1>
       <p><em>Last updated: 22 December 2026</em></p>
       <p>Meeet Creations (&ldquo;we&rdquo;) operates the Meeet Creations CRM at crm.meeetcreations.com and related WhatsApp Business messaging services.</p>
