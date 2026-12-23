@@ -2437,6 +2437,9 @@
       "unreachable": "Couldn't reach the agent."
     },
     "usage": {
+      "quota": "This month: {used} of {limit} AI replies used.",
+      "quotaFull": "The limit is used up. Messages wait in your inbox until next month.",
+      "quotaNear": "You are close to the limit.",
       "title": "Token usage",
       "description": "Tokens spent on your provider key by drafts and the auto-reply bot. Counts only — no message content is stored here.",
       "window": "Last {days} days",
@@ -2923,6 +2926,7 @@
       "noAgentConfigured": "No agent configured yet. Add your provider key in Setup.",
       "enterApiKey": "Enter an API key to test.",
       "validateFailed": "Could not validate the API key.",
+      "monthlyLimitReached": "This month's AI reply limit is used up.",
       "loadUsageFailed": "Failed to load usage",
       "knowledge": {
         "loadDocFailed": "Failed to load document",

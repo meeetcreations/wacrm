@@ -2437,6 +2437,9 @@
       "unreachable": "No se pudo conectar con el agente."
     },
     "usage": {
+      "quota": "Este mes: {used} de {limit} respuestas de IA usadas.",
+      "quotaFull": "Se alcanzó el límite. Los mensajes esperan en tu bandeja hasta el próximo mes.",
+      "quotaNear": "Estás cerca del límite.",
       "title": "Uso de tokens",
       "description": "Tokens gastados con la clave de tu proveedor por los borradores y el bot de respuesta automática. Solo conteos; aquí no se guarda contenido de mensajes.",
       "window": "Últimos {days} días",
@@ -2923,6 +2926,7 @@
       "noAgentConfigured": "Aún no hay ningún agente configurado. Agrega la clave de tu proveedor en Configuración.",
       "enterApiKey": "Ingresa una clave de API para probar.",
       "validateFailed": "No se pudo validar la clave de API.",
+      "monthlyLimitReached": "Se agotó el límite de respuestas de IA de este mes.",
       "loadUsageFailed": "Error al cargar el uso",
       "knowledge": {
         "loadDocFailed": "Error al cargar el documento",

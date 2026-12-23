@@ -6,6 +6,7 @@ import { generateReply } from './generate'
 import { buildSystemPrompt } from './defaults'
 import { buildHandoffSummary } from './handoff'
 import { logAiUsage } from './usage'
+import { claimAiQuota, releaseAiQuota } from './quota'
 import { latestUserMessage } from './query'
 import {
   engineSendText,
@@ -112,6 +113,13 @@ export async function dispatchInboundToAiReply(
       return
     }
 
+    // Included AI has a monthly limit. When it is used up, stay silent and
+    // leave the message in the inbox for a person; replies resume next month.
+    if (config.managed && !(await claimAiQuota(accountId))) {
+      console.warn(`[ai auto-reply] account ${accountId} has used its monthly AI limit.`)
+      return
+    }
+
     // Every gate has passed — we're committed to attempting a reply, so
     // show the customer "typing…" (and mark their message read) while the
     // retrieval + LLM round trips run. Meta clears the indicator after
@@ -140,6 +148,9 @@ export async function dispatchInboundToAiReply(
       config,
       systemPrompt,
       messages,
+    }).catch(async (err) => {
+      if (config.managed) await releaseAiQuota(accountId)
+      throw err
     })
 
     // Record token spend on the account's BYO key. Fire-and-forget so it

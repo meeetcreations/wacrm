@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { decrypt } from '@/lib/whatsapp/encryption'
+import { isManagedAi, platformAi } from './quota'
 import type { AiConfig } from './types'
 
 interface AiConfigRow {
@@ -70,11 +71,20 @@ export async function loadAiConfig(
     }
   }
 
+  // AI included in the plan: the platform's key and model replace whatever
+  // the account saved, so a client can neither redirect the key to another
+  // server nor switch to a costlier model.
+  const managed = await isManagedAi(accountId)
+  const platform = managed ? platformAi() : null
+  if (platform && !platform.apiKey) {
+    console.error('[ai config] PLATFORM_AI_API_KEY is not set — included AI is off.')
+    return null
+  }
+
   return {
-    provider: row.provider,
-    model: row.model,
-    baseUrl: row.base_url,
-    apiKey: decrypt(row.api_key),
+    ...(platform
+      ? { provider: 'anthropic' as const, model: platform.model, baseUrl: null, apiKey: platform.apiKey, managed: true }
+      : { provider: row.provider, model: row.model, baseUrl: row.base_url, apiKey: decrypt(row.api_key) }),
     systemPrompt: row.system_prompt,
     isActive: row.is_active,
     autoReplyEnabled: row.auto_reply_enabled,

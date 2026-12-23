@@ -9,6 +9,7 @@ import { buildSystemPrompt } from '@/lib/ai/defaults'
 import { latestUserMessage } from '@/lib/ai/query'
 import { logAiUsage } from '@/lib/ai/usage'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
+import { claimAiQuota, releaseAiQuota } from '@/lib/ai/quota'
 import { AiError } from '@/lib/ai/types'
 import { getT } from '@/lib/i18n/translate'
 
@@ -107,7 +108,18 @@ export async function POST(request: Request) {
       knowledge,
     })
 
-    const { text, usage } = await generateReply({ config, systemPrompt, messages })
+    if (config.managed && !(await claimAiQuota(accountId))) {
+      return NextResponse.json(
+        { error: t('ai.monthlyLimitReached'), code: 'ai_monthly_limit' },
+        { status: 429 },
+      )
+    }
+    const { text, usage } = await generateReply({ config, systemPrompt, messages }).catch(
+      async (err) => {
+        if (config.managed) await releaseAiQuota(accountId)
+        throw err
+      },
+    )
 
     // Record spend on the account's BYO key. Best-effort + via the
     // service role (the log has no `authenticated` INSERT policy). This

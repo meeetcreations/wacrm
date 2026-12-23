@@ -126,7 +126,21 @@ export async function GET(request: Request) {
 
     const byModel = [...modelMap.values()].sort((a, b) => b.tokens - a.tokens)
 
+    // Included-AI allowance; null for accounts on their own key.
+    const { data: quotaRow } = await supabase
+      .from('ai_quota')
+      .select('monthly_limit, used, period')
+      .eq('account_id', accountId)
+      .maybeSingle()
+    const month = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' })
+      .format(new Date())
+      .slice(0, 7)
+    const quota = quotaRow
+      ? { limit: quotaRow.monthly_limit, used: quotaRow.period.startsWith(month) ? quotaRow.used : 0 }
+      : null
+
     return NextResponse.json({
+      quota,
       window_days: days,
       time_zone: timeZone,
       truncated,
