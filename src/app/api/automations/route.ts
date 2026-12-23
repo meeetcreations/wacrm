@@ -1,3 +1,4 @@
+import { isStarterPlan, isWelcomeReply, STARTER_AUTOMATION_MESSAGE } from '@/lib/plan'
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
@@ -105,6 +106,17 @@ export async function POST(request: Request) {
         { status: 400 },
       )
     }
+  }
+
+  if (
+    is_active &&
+    (await isStarterPlan(accountId)) &&
+    !isWelcomeReply(
+      effectiveTriggerType,
+      ((effectiveSteps ?? []) as unknown as { step_type: string }[]).map((s) => s.step_type),
+    )
+  ) {
+    return NextResponse.json({ error: STARTER_AUTOMATION_MESSAGE }, { status: 403 })
   }
 
   const admin = supabaseAdmin()

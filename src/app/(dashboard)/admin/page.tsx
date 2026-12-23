@@ -16,6 +16,7 @@ interface AccountRow {
   contacts: number;
   conversations: number;
   ai: { limit: number; used: number } | null;
+  plan: string;
 }
 
 interface Detail {
@@ -78,6 +79,22 @@ export default function SuperAdminPage() {
     load();
   };
 
+  const setPlan = async (a: AccountRow, plan: string) => {
+    setBusy(a.id);
+    const res = await fetch(`/api/admin/accounts/${a.id}/plan`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ plan }),
+    });
+    setBusy(null);
+    if (!res.ok) {
+      const j = await res.json().catch(() => ({}));
+      window.alert(j.error ?? "Failed");
+      return;
+    }
+    load();
+  };
+
   const viewAs = async (a: AccountRow) => {
     if (detail?.id === a.id) { setDetail(null); return; }
     const res = await fetch(`/api/admin/accounts/${a.id}`);
@@ -121,6 +138,20 @@ export default function SuperAdminPage() {
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-2">
+                <label className="flex items-center gap-2 text-sm">
+                  Plan
+                  <select
+                    className="rounded-lg border border-border bg-card px-2 py-1.5 text-sm"
+                    value={a.plan}
+                    disabled={busy === a.id}
+                    onChange={(e) => setPlan(a, e.target.value)}
+                  >
+                    <option value="">No limit</option>
+                    <option value="starter">Starter</option>
+                    <option value="growth">Growth</option>
+                    <option value="pro">Pro</option>
+                  </select>
+                </label>
                 <label className="flex items-center gap-2 text-sm">
                   AI
                   <select

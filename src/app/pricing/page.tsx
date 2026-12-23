@@ -44,7 +44,7 @@ const plans = [
     tagline: "For businesses that want automation to do the follow-up.",
     features: [
       "Everything in Starter",
-      "AI replies that answer common questions instantly",
+      "AI replies to common questions, up to 2,000 a month",
       "Follow-up automation for leads that go silent",
       "Lead qualification and smart routing",
       "Message charges at Meta's rate — zero markup",
@@ -59,9 +59,8 @@ const plans = [
     tagline: "For growing teams that need a system built around them.",
     features: [
       "Everything in Growth",
-      "Multi-team setup with roles and permissions",
+      "AI replies up to 5,000 a month",
       "Custom automation built for your workflow",
-      "Advanced reporting on leads and conversions",
       "Message charges at Meta's rate — zero markup",
       "Dedicated support",
     ],

@@ -15,6 +15,7 @@ const tablesWithoutDomainData = new Set([
   "member_presence",
   "pending_message_statuses",
   "ai_quota", // a plan setting set by the platform owner
+  "account_plan", // same
 ]);
 
 function accountScopedTables(): Set<string> {

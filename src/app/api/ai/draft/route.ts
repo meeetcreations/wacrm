@@ -1,3 +1,4 @@
+import { isStarterPlan, STARTER_AI_MESSAGE } from '@/lib/plan'
 import { NextResponse, after } from 'next/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
@@ -60,6 +61,10 @@ export async function POST(request: Request) {
     }
     if (!conversation) {
       return NextResponse.json({ error: t('common.conversationNotFound') }, { status: 404 })
+    }
+
+    if (await isStarterPlan(accountId)) {
+      return NextResponse.json({ error: STARTER_AI_MESSAGE }, { status: 403 })
     }
 
     const config = await loadAiConfig(supabase, accountId).catch((err) => {

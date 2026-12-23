@@ -27,6 +27,8 @@ export async function GET() {
 
   // Tolerate migration 073 not being applied yet.
   const { data: quotas } = await db.from("ai_quota").select("account_id, monthly_limit, used, period");
+  // Tolerate migration 074 not being applied yet.
+  const { data: plans } = await db.from("account_plan").select("account_id, plan");
   const month = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date()).slice(0, 7);
 
   const count = async (table: string, accountId: string) => {
@@ -50,6 +52,7 @@ export async function GET() {
       return {
         id: a.id,
         ai: q ? { limit: q.monthly_limit, used: q.period.startsWith(month) ? q.used : 0 } : null,
+        plan: (plans ?? []).find((x) => x.account_id === a.id)?.plan ?? "",
         name: a.name,
         createdAt: a.created_at,
         isDisabled: Boolean(a.is_disabled),
