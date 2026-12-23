@@ -15,6 +15,7 @@ interface AccountRow {
   whatsapp: { phoneNumberId: string; status: string } | null;
   contacts: number;
   conversations: number;
+  ai: { limit: number; used: number } | null;
 }
 
 interface Detail {
@@ -51,6 +52,22 @@ export default function SuperAdminPage() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ disabled: !a.isDisabled }),
+    });
+    setBusy(null);
+    if (!res.ok) {
+      const j = await res.json().catch(() => ({}));
+      window.alert(j.error ?? "Failed");
+      return;
+    }
+    load();
+  };
+
+  const setAiLimit = async (a: AccountRow, limit: number) => {
+    setBusy(a.id);
+    const res = await fetch(`/api/admin/accounts/${a.id}/ai-limit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ limit }),
     });
     setBusy(null);
     if (!res.ok) {
@@ -103,7 +120,22 @@ export default function SuperAdminPage() {
                   {a.members.map((m) => `${m.email} (${m.role ?? "?"})`).join(", ")}
                 </div>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <label className="flex items-center gap-2 text-sm">
+                  AI
+                  <select
+                    className="rounded-lg border border-border bg-card px-2 py-1.5 text-sm"
+                    value={a.ai?.limit ?? 0}
+                    disabled={busy === a.id}
+                    onChange={(e) => setAiLimit(a, Number(e.target.value))}
+                  >
+                    <option value={0}>Client&apos;s own key</option>
+                    <option value={2000}>Growth: 2,000 / month</option>
+                    <option value={5000}>Pro: 5,000 / month</option>
+                    {a.ai && ![2000, 5000].includes(a.ai.limit) && <option value={a.ai.limit}>{a.ai.limit} / month</option>}
+                  </select>
+                  {a.ai && <span className="text-muted-foreground">{a.ai.used} used</span>}
+                </label>
                 <button onClick={() => viewAs(a)} className="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-sm hover:bg-muted">
                   <Eye className="h-4 w-4" /> View
                 </button>

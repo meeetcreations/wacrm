@@ -25,6 +25,10 @@ export async function GET() {
     db.from("whatsapp_config").select("account_id, phone_number_id, status"),
   ]);
 
+  // Tolerate migration 073 not being applied yet.
+  const { data: quotas } = await db.from("ai_quota").select("account_id, monthly_limit, used, period");
+  const month = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date()).slice(0, 7);
+
   const count = async (table: string, accountId: string) => {
     const { count: c } = await db
       .from(table)
@@ -42,8 +46,10 @@ export async function GET() {
         count("contacts", a.id),
         count("conversations", a.id),
       ]);
+      const q = (quotas ?? []).find((x) => x.account_id === a.id);
       return {
         id: a.id,
+        ai: q ? { limit: q.monthly_limit, used: q.period.startsWith(month) ? q.used : 0 } : null,
         name: a.name,
         createdAt: a.created_at,
         isDisabled: Boolean(a.is_disabled),

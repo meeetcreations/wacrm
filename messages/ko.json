@@ -2437,6 +2437,9 @@
       "unreachable": "에이전트에 연결할 수 없습니다."
     },
     "usage": {
+      "quota": "이번 달: AI 답장 {limit}건 중 {used}건 사용.",
+      "quotaFull": "한도를 모두 사용했습니다. 다음 달까지 메시지는 받은편지함에서 대기합니다.",
+      "quotaNear": "한도에 거의 도달했습니다.",
       "title": "토큰 사용량",
       "description": "초안 작성과 자동 응답 봇이 내 제공자 키로 사용한 토큰입니다. 개수만 기록되며 메시지 내용은 저장되지 않습니다.",
       "window": "최근 {days}일",
@@ -2923,6 +2926,7 @@
       "noAgentConfigured": "아직 설정된 에이전트가 없습니다. 설정에서 제공자 키를 추가하세요.",
       "enterApiKey": "테스트할 API 키를 입력하세요.",
       "validateFailed": "API 키를 확인할 수 없습니다.",
+      "monthlyLimitReached": "이번 달 AI 답장 한도를 모두 사용했습니다.",
       "loadUsageFailed": "사용량을 불러오지 못했습니다",
       "knowledge": {
         "loadDocFailed": "문서를 불러오지 못했습니다",

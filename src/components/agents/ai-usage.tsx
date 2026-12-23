@@ -26,6 +26,7 @@ import { formatCompactNumber } from '@/lib/currency';
 import { parseISO } from 'date-fns';
 
 interface UsageResponse {
+  quota?: { limit: number; used: number } | null;
   window_days: number;
   truncated: boolean;
   totals: {
@@ -141,6 +142,24 @@ export function AiUsageCard() {
         </div>
       </CardHeader>
       <CardContent className="space-y-5">
+        {data?.quota && (
+          <div
+            className={`rounded-lg border p-3 text-sm ${
+              data.quota.used >= data.quota.limit
+                ? 'border-destructive text-destructive'
+                : data.quota.used >= data.quota.limit * 0.8
+                  ? 'border-amber-500 text-amber-600'
+                  : 'border-border text-muted-foreground'
+            }`}
+          >
+            {t('quota', { used: data.quota.used, limit: data.quota.limit })}
+            {data.quota.used >= data.quota.limit
+              ? ` ${t('quotaFull')}`
+              : data.quota.used >= data.quota.limit * 0.8
+                ? ` ${t('quotaNear')}`
+                : ''}
+          </div>
+        )}
         {loading || !data ? (
           <Skeleton className="h-[220px] w-full" />
         ) : !hasSpend ? (

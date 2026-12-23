@@ -6,6 +6,7 @@ import { retrieveKnowledge } from '@/lib/ai/knowledge'
 import { generateReply } from '@/lib/ai/generate'
 import { buildSystemPrompt } from '@/lib/ai/defaults'
 import { latestUserMessage } from '@/lib/ai/query'
+import { claimAiQuota, releaseAiQuota } from '@/lib/ai/quota'
 import { AiError, type ChatMessage } from '@/lib/ai/types'
 import { getT } from '@/lib/i18n/translate'
 
@@ -87,7 +88,18 @@ export async function POST(request: Request) {
       knowledge,
     })
 
-    const { text, handoff } = await generateReply({ config, systemPrompt, messages })
+    if (config.managed && !(await claimAiQuota(accountId))) {
+      return NextResponse.json(
+        { error: t('ai.monthlyLimitReached'), code: 'ai_monthly_limit' },
+        { status: 429 },
+      )
+    }
+    const { text, handoff } = await generateReply({ config, systemPrompt, messages }).catch(
+      async (err) => {
+        if (config.managed) await releaseAiQuota(accountId)
+        throw err
+      },
+    )
     return NextResponse.json({ reply: text, handoff })
   } catch (err) {
     if (err instanceof AiError) {
