@@ -1,0 +1,24 @@
+/* loss calculator and plan finder */
+.tc-box{display:grid;grid-template-columns:1.15fr .85fr;gap:0;border-radius:32px;overflow:hidden;background:#0C0B09;color:#D6D3D1;box-shadow:0 30px 60px rgba(12,11,9,.18)}
+.tc-in{padding:40px}
+.tc-in h2{color:#fff;font-size:clamp(28px,3.6vw,52px);margin-bottom:8px}
+.tc-in label{display:flex;justify-content:space-between;gap:16px;margin:24px 0 6px;font-size:15px}
+.tc-in output{font-weight:900;color:#E3C77E;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tc-in input{width:100%;height:32px;accent-color:#C9A24B;cursor:pointer}
+.tc-out{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:40px;background:linear-gradient(150deg,#C9A24B,#E3C77E 55%,#C9A24B);color:#0C0B09;text-align:center}
+.tc-out strong{font-size:clamp(40px,6vw,72px);font-weight:900;font-stretch:120%;line-height:1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tc-out .tc-be{background:rgba(255,255,255,.45);border-radius:16px;padding:12px 14px;font-size:15px;font-weight:700}
+.tc-out .btn{background:#0C0B09;color:#fff;justify-content:center}
+.tc-out small{font-size:12px}
+.pf{margin:0 auto 32px;max-width:760px;background:#fff;border:1px solid rgba(12,11,9,.12);border-radius:28px;padding:28px;text-align:center;color:#44403C;box-shadow:0 20px 40px rgba(12,11,9,.08);overflow:hidden;position:relative}
+.pf h3{color:#0C0B09;font-size:clamp(20px,2.6vw,28px);margin:6px 0 16px;outline:0}
+.pf-n{font-size:13px;font-weight:700}
+.pf-bar{position:absolute;left:0;top:0;right:0;height:5px;background:#EDE6D4}
+.pf-bar i{display:block;height:100%;background:linear-gradient(90deg,#C9A24B,#E3C77E);transition:width .3s cubic-bezier(.23,1,.32,1)}
+.pf-o{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.pf-o button{font:700 15px "Mona Sans",system-ui,sans-serif;padding:13px 20px;border-radius:999px;border:1px solid rgba(12,11,9,.2);background:#FAF8F3;color:#0C0B09;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s}
+.pf-o button:active{transform:scale(.97)}
+@media (hover:hover){.pf-o button:hover{background:#0C0B09;color:#fff}}
+.pf-back{margin-top:14px;border:0;background:none;font:600 13px "Mona Sans",system-ui,sans-serif;color:#57534E;cursor:pointer;text-decoration:underline}
+.price.pf-pick{outline:3px solid #C9A24B;outline-offset:4px}
+@media (max-width:860px){.tc-box{grid-template-columns:1fr;border-radius:24px}.tc-in,.tc-out{padding:24px 20px}.pf{padding:24px 16px}}
