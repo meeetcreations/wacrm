@@ -1,0 +1,105 @@
+/* "You sleep. Your replies don't." interactive night scene */
+.ns{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px;margin-top:40px;text-align:left}
+.ns-room{position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,#0b0d1d,#1b1f3d);min-height:420px;display:flex;align-items:flex-end;justify-content:center;isolation:isolate}
+.ns-dawn{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#3b3566 0%,#c9785a 58%,#f2c46d 100%);opacity:var(--dawn,0);transition:opacity 1.2s ease}
+.ns-stars{position:absolute;inset:0;z-index:-1;opacity:calc(1 - var(--dawn,0));transition:opacity 1.2s;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 9%,#fff,transparent),radial-gradient(1.5px 1.5px at 47% 22%,#fff,transparent),radial-gradient(1px 1px at 63% 8%,#fff,transparent),radial-gradient(1px 1px at 81% 31%,#fff,transparent),radial-gradient(1.5px 1.5px at 92% 14%,#fff,transparent),radial-gradient(1px 1px at 7% 40%,#fff,transparent),radial-gradient(1px 1px at 71% 44%,#fff,transparent)}
+.ns-orb{position:absolute;z-index:-1;width:64px;height:64px;border-radius:50%;right:9%;top:calc(11% + var(--dawn,0) * 12%);box-shadow:inset -18px 8px 0 #f4efd8;transition:top 1.2s,background-color 1.2s,box-shadow 1.2s}
+.ns.morning .ns-orb{background:#ffd56a;box-shadow:0 0 70px 18px rgba(255,205,100,.6)}
+.ns-clock{position:absolute;left:20px;top:18px;color:#fff;font-weight:900;font-stretch:125%;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.ns-clock small{display:block;font-size:13px;font-weight:600;font-stretch:100%;opacity:.85}
+.ns-who{position:relative;width:100%;max-width:600px;aspect-ratio:11/8;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.ns-who:active{transform:scale(.97)}
+.ns-who img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+.ns-who img.on{opacity:1}
+.ns-say{position:absolute;left:50%;bottom:16px;transform:translate(-50%,6px) scale(.95);box-shadow:0 8px 24px rgba(0,0,0,.35);background:#fff;color:#0C0B09;border-radius:18px;padding:10px 16px;font-weight:800;font-size:15px;width:max-content;max-width:86%;text-align:center;opacity:0;transition:opacity .2s,transform .2s cubic-bezier(.23,1,.32,1);pointer-events:none;z-index:2}
+.ns-say.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.ns-say::after{content:"";position:absolute;left:44%;top:-7px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}
+.ns-burst{position:absolute;left:50%;top:52%;font-size:24px;pointer-events:none;z-index:3;animation:ns-burst 1.1s cubic-bezier(.23,1,.32,1) forwards}
+@keyframes ns-burst{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.2)}}
+.ns-phone{display:flex;flex-direction:column;border-radius:28px;border:1px solid rgba(255,255,255,.16);background:#15130f;overflow:hidden;height:100%;min-height:420px;contain:size}
+.ns-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:15px}
+.ns-head span{font-size:12px;font-weight:700;color:#E3C77E}
+.ns-feed{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;overscroll-behavior:contain}
+.ns-item{display:flex;flex-direction:column;gap:6px;font-size:14px;animation:ns-in .3s cubic-bezier(.23,1,.32,1)}
+@keyframes ns-in{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.ns-item time{font-size:11px;font-weight:700;color:#A8A29E;text-align:center}
+.ns-q,.ns-a{padding:9px 13px;border-radius:16px;max-width:88%;color:#0C0B09}
+.ns-q{background:#fff;border-bottom-left-radius:4px;align-self:flex-start}
+.ns-w{align-self:flex-end;font-size:11px;font-weight:700;color:#8fd6a8}
+.ns-a{align-self:flex-end;border:1px dashed #C9A24B;color:#F5F5F4;border-bottom-right-radius:4px;transition:background-color .3s,color .3s}
+.ns-a small{display:block;font-size:11px;font-weight:700;color:#E3C77E;margin-top:3px}
+.ns-a.sent{background:#EDE6D4;color:#0C0B09;border-style:solid}
+.ns-a.sent small{color:#1c6b3c}
+.ns-empty{margin:auto;text-align:center;font-size:14px;color:#A8A29E}
+.ns-foot{padding:12px 14px;border-top:1px solid rgba(255,255,255,.1)}
+.ns-ok{width:100%;border:0;border-radius:999px;padding:13px;font:800 15px "Mona Sans",system-ui,sans-serif;background:linear-gradient(100deg,#C9A24B,#E3C77E,#C9A24B);color:#0C0B09;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.ns-ok:active{transform:scale(.97)}
+.ns-ok:disabled{background:rgba(255,255,255,.1);color:#A8A29E;cursor:default;transform:none}
+.ns-line{grid-column:1/-1;display:flex;gap:8px;align-items:stretch}
+.ns-times{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ns-line button{font:700 14px "Mona Sans",system-ui,sans-serif;color:#D6D3D1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:11px 8px;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap;transition:background-color .2s,color .2s,transform .16s cubic-bezier(.23,1,.32,1)}
+.ns-line button:active{transform:scale(.97)}
+.ns-line button[aria-current=step]{background:#fff;color:#0C0B09;border-color:#fff}
+.ns-line .ns-play{padding:11px 18px;min-width:96px}
+@media (max-width:860px){
+ .ns{grid-template-columns:1fr;margin-top:28px}
+ .ns-room{min-height:0;padding-top:96px}
+ .ns-phone{height:400px;min-height:0}
+ .ns-line{flex-direction:column}
+ .ns-times{grid-template-columns:repeat(3,1fr)}
+ .ns-orb{width:46px;height:46px}
+ .ns-clock{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){.ns-item,.ns-burst{animation:none}.ns-burst{display:none}}
+/* mouse: the scene leans toward the pointer */
+.ns-who{transform:perspective(900px) translate3d(calc(var(--mx,0) * 10px),calc(var(--my,0) * 6px),0) rotateY(calc(var(--mx,0) * 9deg)) rotateX(calc(var(--my,0) * -6deg)) scale(var(--s,1));transition:transform .25s cubic-bezier(.23,1,.32,1)}
+.ns-who:active{transform:perspective(900px) scale(.97)}
+.ns-stars{translate:calc(var(--mx,0) * -12px) calc(var(--my,0) * -8px);transition:opacity 1.2s,translate .3s ease-out}
+.ns-orb{translate:calc(var(--mx,0) * -22px) calc(var(--my,0) * -14px);transition:top 1.2s,translate .3s ease-out,box-shadow 1.2s,background-color 1.2s}
+.ns-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--px,50%) var(--py,50%),rgba(227,199,126,.2),transparent 70%)}
+.ns-room:hover .ns-glow{opacity:1}
+.ns-bar{position:absolute;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,#C9A24B,#E3C77E);transform-origin:left;transform:scaleX(var(--q,0));display:none}
+.ns.morning .ns-who img.on{animation:ns-wake .6s cubic-bezier(.23,1,.32,1)}
+@keyframes ns-wake{0%{transform:translateY(6%) scale(.94,.88)}55%{transform:translateY(-4%) scale(.98,1.04)}100%{transform:none}}
+/* scroll: the section stays on screen while the night goes by */
+.night.pinned{overflow:clip;height:calc(100vh + 260vh);padding:0}
+.night.pinned>.wrap{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding-top:92px;padding-bottom:16px}
+.night.pinned h2{font-size:clamp(26px,min(5.6vw,6.4vh),72px);margin-bottom:8px}
+.night.pinned .wrap>p{font-size:clamp(13px,2vh,18px);line-height:1.4}
+.pinned .ns{flex:1;min-height:0;margin-top:14px;grid-template-rows:minmax(0,1fr) auto;gap:12px}
+.pinned .ns-room{min-height:0;padding:0;container-type:size;align-items:flex-end}
+.pinned .ns-who{width:min(100cqw,calc((100cqh - 56px) * 1.375),640px);flex:none}
+.pinned .ns-phone{min-height:0}
+.pinned .ns-play{display:none}
+.pinned .ns-bar{display:block}
+.pinned .ns-orb{top:calc(9% + var(--q,0) * 16%);right:calc(8% + var(--q,0) * 12%);transition:translate .3s ease-out,box-shadow 1.2s,background-color 1.2s}
+.pinned .ns-dawn,.pinned .ns-stars{transition:translate .3s ease-out}
+@media (max-width:860px){
+ .night.pinned>.wrap{padding-top:78px;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ .night.pinned h2{font-size:clamp(22px,7vw,34px)}
+ .night.pinned .wrap>p{font-size:12px}
+ .pinned .ns{margin-top:10px;grid-template-rows:minmax(0,1.05fr) minmax(0,1fr) auto;gap:8px}
+ .pinned .ns-room{padding:0}
+ .pinned .ns-who{width:min(100cqw,calc((100cqh - 26px) * 1.375))}
+ .pinned .ns-phone{height:100%}
+ .pinned .ns-clock{left:12px;top:10px;font-size:19px}.pinned .ns-clock small{font-size:11px}
+ .pinned .ns-orb{width:30px;height:30px;box-shadow:inset -9px 4px 0 #f4efd8}
+ .pinned .ns.morning .ns-orb{box-shadow:0 0 40px 10px rgba(255,205,100,.6)}
+ .pinned .ns-head{padding:8px 12px;font-size:13px}.pinned .ns-feed{padding:8px 10px;gap:10px}
+ .pinned .ns-foot{padding:8px}.pinned .ns-ok{padding:9px;font-size:13px}
+ .pinned .ns-say{font-size:12px;bottom:8px;padding:7px 12px}
+ .pinned .ns-times{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ .pinned .ns-line button{font-size:10px;padding:8px 0}
+}
+@media (prefers-reduced-motion:reduce){.ns-who,.ns-stars,.ns-orb{transform:none;translate:none}.ns.morning .ns-who img.on{animation:none}.ns-glow{display:none}}
+@media (max-width:860px) and (max-height:720px){.pinned .ns-line{display:none}.night.pinned>.wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))}.pinned .ns-say{font-size:11px;bottom:4px;padding:5px 10px;white-space:nowrap}}
+/* the night-shift robot */
+.ns-who img{transition:opacity .2s ease;animation:ns-float 3.4s ease-in-out infinite}
+@keyframes ns-float{0%,100%{translate:0 -3px}50%{translate:0 3px}}
+.ns.twitch .ns-who img.on{animation:ns-hop .45s cubic-bezier(.23,1,.32,1)}
+.ns.morning .ns-who img.on,.ns.peek .ns-who img.on{animation:ns-wake .6s cubic-bezier(.23,1,.32,1),ns-float 3.4s ease-in-out .6s infinite}
+@keyframes ns-hop{40%{translate:0 -16px;scale:1.03}}
+@media (prefers-reduced-motion:reduce){.ns-who img,.ns-who img.on{animation:none!important}}
+.ns-snd{position:absolute;right:12px;bottom:12px;z-index:3;font:700 12px "Mona Sans",system-ui,sans-serif;color:#fff;background:rgba(12,11,9,.6);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 12px;cursor:pointer}
+@media (max-width:860px){.ns-snd{right:8px;top:8px;bottom:auto;padding:6px 10px;font-size:11px}.ns-orb,.pinned .ns-orb{right:6%;margin-top:30px}}
+.night h2 .gold{background-image:linear-gradient(100deg,#C9A24B,#E3C77E,#C9A24B);-webkit-background-clip:text;background-clip:text;color:transparent}
