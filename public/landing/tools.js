@@ -43,7 +43,7 @@ calculate();
 const Q=[
  ['What is your business?',['Coaching','Immigration','Clinic','Salon','Real estate','Something else']],
  ['Should AI draft replies and follow-ups happen on their own?',['Yes, I want that','No, a shared inbox is enough']],
- ['Do you need separate teams with their own roles, custom workflows or advanced reports?',['Yes','No']]];
+ ['Do you need custom workflows or more than 2,000 AI replies a month?',['Yes','No']]];
 const box=document.createElement('div');box.className='pf';
 const head=pricing.querySelector('.prices');head.before(box);
 let answers=[],started=false;
@@ -55,7 +55,7 @@ function draw(){
     const back=box.querySelector('.pf-back');if(back)back.onclick=()=>{answers.pop();draw()};
   }else{
     const [biz,ai,teams]=answers,name=teams==='Yes'?'Pro':ai.startsWith('Yes')?'Growth':'Starter',p=plans[name];
-    const why={Starter:'Shared inbox with unlimited members, instant welcome reply and sales pipeline.',Growth:'Adds AI-assisted replies, follow-up automation and lead routing.',Pro:'Adds multi-team roles, custom workflows and advanced reporting.'}[name];
+    const why={Starter:'Shared inbox with unlimited members, instant welcome reply and sales pipeline.',Growth:'Adds AI-assisted replies, follow-up automation and lead routing.',Pro:'Adds custom workflows and up to 5,000 AI replies a month.'}[name];
     const msg=`Hi! My business: ${biz}. The plan finder suggested ${name} (${p.amt}/month). I would like a free demo.`;
     box.innerHTML=`<div class="pf-bar"><i style="width:100%"></i></div><p class="pf-n">Your plan</p><h3 tabindex="-1">${name}: ${p.amt}/month</h3><p>${p.setup}. ${why}</p><div class="pf-o"><a class="btn g" target="_blank" rel="noopener" href="${WA+encodeURIComponent(msg)}">Book my free demo <i aria-hidden="true">→</i></a></div><button type="button" class="pf-back">Start again</button>`;
     box.querySelector('.pf-back').onclick=()=>{answers=[];draw()};

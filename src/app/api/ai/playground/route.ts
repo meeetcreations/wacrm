@@ -1,3 +1,4 @@
+import { isStarterPlan, STARTER_AI_MESSAGE } from '@/lib/plan'
 import { NextResponse } from 'next/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
@@ -55,6 +56,10 @@ export async function POST(request: Request) {
         { error: t('ai.sendMessageToTest') },
         { status: 400 },
       )
+    }
+
+    if (await isStarterPlan(accountId)) {
+      return NextResponse.json({ error: STARTER_AI_MESSAGE }, { status: 403 })
     }
 
     const config = await loadAiConfig(supabase, accountId, {

@@ -62,6 +62,7 @@ import {
   AUTO_ADVANCING_NODE_TYPES,
   MAX_NODES_PER_ADVANCE,
 } from "./types";
+import { isStarterPlan } from "@/lib/plan";
 
 // ============================================================
 // Pure helpers — extracted so engine.test.ts can exercise them
@@ -991,6 +992,9 @@ export async function dispatchInboundToFlows(
   const db = supabaseAdmin();
   let ownedRunId: string | null = null;
   try {
+    if (await isStarterPlan(input.accountId)) {
+      return { consumed: false, outcome: "no_match" };
+    }
     const activeRun = await loadActiveRunForContact(
       db,
       input.accountId,

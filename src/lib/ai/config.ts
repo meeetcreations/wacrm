@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { decrypt } from '@/lib/whatsapp/encryption'
+import { isStarterPlan } from '@/lib/plan'
 import { isManagedAi, platformAi } from './quota'
 import type { AiConfig } from './types'
 
@@ -53,6 +54,8 @@ export async function loadAiConfig(
   // edit could leave it empty. Treat a missing key as "not configured"
   // rather than letting decrypt() throw on null.
   if (!row.api_key) return null
+
+  if (await isStarterPlan(accountId)) return null
 
   // The embeddings key is optional and independent of the chat key —
   // a corrupt/undecryptable one should downgrade to lexical KB, not

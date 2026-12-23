@@ -27,6 +27,7 @@ import { isDeliverableUrl } from '@/lib/webhooks/ssrf'
 import { isBlockedDestinationError, pinnedFetch } from '@/lib/webhooks/pinned-fetch'
 import { getT } from '@/lib/i18n/translate'
 import { isWithinTimeWindow } from './time-of-day'
+import { isStarterPlan, isWelcomeReply } from '@/lib/plan'
 
 /** Step errors land in automation_logs and are shown on the logs page. */
 const tErr = getT('LibErrors.engine')
@@ -137,9 +138,19 @@ export async function runAutomationsForTrigger(input: DispatchInput): Promise<vo
     }
     if (!automations || automations.length === 0) return
 
+    const starter = await isStarterPlan(input.accountId)
+
     for (const automation of automations as Automation[]) {
       if (!triggerMatches(automation, input.context)) continue
       try {
+        if (starter) {
+          const { data: steps } = await db
+            .from('automation_steps')
+            .select('step_type')
+            .eq('automation_id', automation.id)
+          const types = (steps ?? []).map((s) => s.step_type as string)
+          if (!isWelcomeReply(automation.trigger_type, types)) continue
+        }
         await executeAutomation(automation, input)
       } catch (err) {
         console.error('[automations] execute failed:', automation.id, err)
@@ -187,6 +198,12 @@ export async function resumePendingExecution(pending: {
   if (!(automation as Automation).is_active) {
     await markPending(pending.id, 'expired')
     await setLogError(pending.log_id, tErr('pausedWhileWaiting'))
+    return
+  }
+
+  // Waits are not part of Starter, so a run parked before a downgrade ends here.
+  if (await isStarterPlan((automation as Automation).account_id)) {
+    await markPending(pending.id, 'expired')
     return
   }
 

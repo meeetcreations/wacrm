@@ -1,3 +1,4 @@
+import { isStarterPlan, isWelcomeReply, STARTER_AUTOMATION_MESSAGE } from '@/lib/plan'
 import { NextResponse } from 'next/server'
 import { getCurrentAccount, requireRole, toErrorResponse } from '@/lib/auth/account'
 import { supabaseAdmin } from '@/lib/automations/admin-client'
@@ -131,6 +132,16 @@ export async function PATCH(
         },
         { status: 400 },
       )
+    }
+  }
+
+  if (willBeActive && (await isStarterPlan(accountId))) {
+    const steps = Array.isArray(body.steps)
+      ? (body.steps as { step_type: string }[])
+      : await loadStepsTree(id)
+    const trigger = (update.trigger_type ?? existing.trigger_type) as string
+    if (!isWelcomeReply(trigger, steps.map((s) => s.step_type))) {
+      return NextResponse.json({ error: STARTER_AUTOMATION_MESSAGE }, { status: 403 })
     }
   }
 

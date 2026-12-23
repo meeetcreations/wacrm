@@ -1,3 +1,4 @@
+import { isStarterPlan, STARTER_FLOW_MESSAGE } from '@/lib/plan'
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
@@ -68,6 +69,10 @@ export async function POST(
   }
 
   const admin = supabaseAdmin()
+
+  if (status === 'active' && (await isStarterPlan(accountId))) {
+    return NextResponse.json({ error: STARTER_FLOW_MESSAGE }, { status: 403 })
+  }
 
   if (status === 'active') {
     // Re-load with the full payload the validator needs.
